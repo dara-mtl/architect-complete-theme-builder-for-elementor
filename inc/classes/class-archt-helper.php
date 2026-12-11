@@ -358,7 +358,7 @@ class ARCHT_Helper {
 			}
 		}
 
-		return $options;
+		return apply_filters( 'archt/display_conditions/options', $options, $type );
 	}
 
 	/**

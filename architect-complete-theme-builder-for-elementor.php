@@ -156,6 +156,7 @@ final class ARCHT_Elementor {
 		require_once ARCHT_PLUGIN_DIR . 'inc/classes/class-archt-custom-attributes.php';
 		require_once ARCHT_PLUGIN_DIR . 'inc/classes/class-archt-ajax.php';
 		require_once ARCHT_PLUGIN_DIR . 'inc/classes/class-archt-mcp.php';
+		require_once ARCHT_PLUGIN_DIR . 'inc/integrations/class-archt-woocommerce.php';
 		require_once ARCHT_PLUGIN_DIR . 'inc/class-archt-theme-widgets-registrar.php';
 	}
 

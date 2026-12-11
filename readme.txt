@@ -3,7 +3,7 @@ Contributors: nomade123456
 Donate link: https://wpsmartwidgets.com/donate/
 Tags: elementor, theme builder, header, footer, popup
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: elementor
 Stable tag: 1.1.0
@@ -86,7 +86,7 @@ Requires WordPress 6.9 or later and an MCP server. Every ability checks the user
 
 = Developers =
 
-Action hooks `archt/header/before`, `archt/header/after`, `archt/footer/before` and `archt/footer/after` let themes and plugins add markup around your header and footer. Filters are available for the blocked custom attributes (`archt/element/attributes/black_list`), the Custom CSS capability (`archt/custom_css/capability`), the archive title (`archt/core_elements/get_the_archive_title`), the taxonomies offered by the Post Terms tag (`archt_taxonomy_args`) and the layout notes given to AI assistants about a widget (`archt/mcp/layout_guidance`). The Navigation Menu supports the standard WordPress menu filters, such as `nav_menu_link_attributes` and `nav_menu_css_class`.
+Action hooks `archt/header/before`, `archt/header/after`, `archt/footer/before` and `archt/footer/after` let themes and plugins add markup around your header and footer. Filters are available for the blocked custom attributes (`archt/element/attributes/black_list`), the Custom CSS capability (`archt/custom_css/capability`), the archive title (`archt/core_elements/get_the_archive_title`), the taxonomies offered by the Post Terms tag (`archt_taxonomy_args`) and the layout notes given to AI assistants about a widget (`archt/mcp/layout_guidance`). Display locations can be extended with `archt/display_conditions/options` and `archt/display_conditions/match`, and the actions `archt/content/before` and `archt/content/after` run around Single and Archive templates. The unsupported WooCommerce integration is turned on with `archt/woocommerce/enable` (see the FAQ). The Navigation Menu supports the standard WordPress menu filters, such as `nav_menu_link_attributes` and `nav_menu_css_class`.
 
 = Documentation =
 
@@ -130,6 +130,8 @@ Yes. You can build a Single template for any public post type, and archive templ
 
 Not officially. Architect doesn't include WooCommerce widgets, such as product price, add to cart or product gallery, and WooCommerce pages are not tested. Because Single templates work for any public post type, you may be able to build a basic product layout with the general widgets and dynamic tags, but it isn't supported.
 
+For developers, an unsupported WooCommerce integration can be turned on with `add_filter( 'archt/woocommerce/enable', '__return_true' );`. It adds Order Received and Order Pay locations, lets content templates assigned to the Cart, Checkout and order pages replace them, wraps Single Product templates in WooCommerce's product markup and notices, and adds a Product Gallery dynamic tag. A template replacing the cart or checkout must contain the Post Content widget, which prints WooCommerce's own cart or checkout.
+
 WooCommerce support is something the maintainers can't take on alone. If you would like to help, see Contributing above.
 
 = Can I contribute a feature? =
@@ -169,6 +171,8 @@ See the [documentation](https://wpsmartwidgets.com/doc/architect-theme-builder-f
 * New: Border, Border Radius and Box Shadow for the popup box.
 * New: Add abilities for AI assistants over MCP, to manage templates, display locations and v3 elements.
 * New: `archt/mcp/layout_guidance` filter.
+* New: an unsupported, opt-in WooCommerce integration for developers, turned on with the `archt/woocommerce/enable` filter.
+* New: `archt/display_conditions/options`, `archt/display_conditions/match` and `archt/theme_builder/woocommerce_page_templates` filters, and `archt/content/before` and `archt/content/after` actions.
 * Fix: elements with display conditions are no longer served from Elementor's element cache, so their conditions are checked on every visit.
 * Fix: the footer template is listed in the admin bar's Edit with Elementor menu.
 * Tweak: coding standards cleanup.

@@ -205,7 +205,7 @@
 
 		$document.on('click', '.archt-popup-close-btn, .archt-popup-close, .archt-popup-close *, [data-popup-close]', function (e) {
 			e.preventDefault();
-			$(this).blur();
+			this.blur();
 			closePopup($(this).closest('[data-popup-id]'));
 		});
 

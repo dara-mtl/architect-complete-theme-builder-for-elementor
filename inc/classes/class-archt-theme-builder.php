@@ -100,14 +100,18 @@ class ARCHT_Theme_Builder {
 		$this->active_templates['header'] = $this->find_matching_template( $this->get_header_templates() );
 		$this->active_templates['footer'] = $this->find_matching_template( $this->get_footer_templates() );
 
-		// Skip content templates on WooCommerce cart and checkout.
-		if ( ! ( function_exists( 'is_woocommerce' ) && ( is_cart() || is_checkout() ) ) ) {
-			$content_id = $this->find_matching_template( $this->get_elementor_templates() );
+		$content_templates = $this->get_elementor_templates();
 
-			if ( $content_id ) {
-				$this->active_templates['content'] = $content_id;
-				$this->active_templates['mode']    = $this->get_document_layout( $content_id );
-			}
+		// A broad Single template would replace the WooCommerce cart or checkout, so none apply there by default.
+		if ( function_exists( 'is_woocommerce' ) && ( is_cart() || is_checkout() ) ) {
+			$content_templates = apply_filters( 'archt/theme_builder/woocommerce_page_templates', [], $content_templates );
+		}
+
+		$content_id = $this->find_matching_template( $content_templates );
+
+		if ( $content_id ) {
+			$this->active_templates['content'] = $content_id;
+			$this->active_templates['mode']    = $this->get_document_layout( $content_id );
 		}
 
 		foreach ( $this->get_popup_templates() as $template_id ) {
@@ -473,7 +477,9 @@ class ARCHT_Theme_Builder {
 				echo $content . '<div class="popup-bg-' . esc_attr( $template_id ) . '"></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor template content, escaped by Elementor when rendered.
 				break;
 			case 'content':
+				do_action( 'archt/content/before', $template_id );
 				echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor template content, escaped by Elementor when rendered.
+				do_action( 'archt/content/after', $template_id );
 				break;
 		}
 	}
@@ -722,6 +728,12 @@ class ARCHT_Theme_Builder {
 	 * @return bool
 	 */
 	private function check_conditions( $item, $settings ) {
+		$match = apply_filters( 'archt/display_conditions/match', null, $item, $settings );
+
+		if ( null !== $match ) {
+			return (bool) $match;
+		}
+
 		if (
 			// WordPress doesn't count the blog page or search results as archives; Elementor Pro's All Archives does.
 			( 'archive' === $item && ( is_archive() || is_home() || is_search() ) ) ||
